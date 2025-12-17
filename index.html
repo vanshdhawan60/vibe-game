@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';">
+    <title>Vibe Game: Ethereal Evolution</title>
+    <meta name="description" content="A hybrid of Flappy Bird, Pac-Man, and Pokemon in a void aesthetic.">
+    <meta name="theme-color" content="#0a0a12">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+    <script>
+        // EMERGENCY FIX: Unregister Service Worker to clear cache trap
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                for(let registration of registrations) {
+                    registration.unregister();
+                    console.log("Service Worker Unregistered");
+                }
+            });
+        }
+    </script>
+    <div id="ui-layer">
+        <!-- Main Menu -->
+        <div id="start-screen" class="glass-panel active">
+            <h1 class="glow-text">ETHEREAL<br>EVOLUTION</h1>
+            <p class="subtitle">Tap to Float • Collect to Evolve • Avoid the Void</p>
+            <button id="start-btn" class="glow-btn">ENTER THE VOID</button>
+        </div>
+
+        <!-- HUD (Hidden initially) -->
+        <div id="hud" class="hidden">
+            <div class="top-bar">
+                <div class="score-container">
+                    <span id="score-label">ESSENCE</span>
+                    <span id="score-val">0</span>
+                </div>
+                <div id="health-container">
+                    <div class="heart active"></div>
+                    <div class="heart active"></div>
+                    <div class="heart active"></div>
+                </div>
+            </div>
+            
+            <div class="evo-bar-container">
+                <div id="evo-fill"></div>
+            </div>
+
+            <!-- Ability UI (Bottom Right) -->
+            <div id="ability-container">
+                <div id="ability-icon" class="ability-ready"></div>
+                <div id="ability-timer">READY</div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="glass-panel hidden">
+            <h2 class="glow-text">FADED</h2>
+            <p>Score: <span id="final-score">0</span></p>
+            <button id="restart-btn" class="glow-btn">REINCARNATE</button>
+        </div>
+    </div>
+
+    <!-- Shop Screen -->
+    <div id="shop-screen" class="hidden">
+        <h1 class="glitch" data-text="VOID MARKET">VOID MARKET</h1>
+        <div class="currency-display">ESSENCE: <span id="shop-currency">0</span></div>
+        
+        <div class="shop-grid">
+            <div class="shop-item" onclick="buyUpgrade('HEALTH')">
+                <div class="item-icon">❤️</div>
+                <h3>Extra Heart</h3>
+                <p>Start with +1 Max HP</p>
+                <button class="buy-btn" id="btn-health">1000</button>
+            </div>
+            <div class="shop-item" onclick="buyUpgrade('SPEED')">
+                <div class="item-icon">⚡</div>
+                <h3>Void Walker</h3>
+                <p>+10% Movement Speed</p>
+                <button class="buy-btn" id="btn-speed">500</button>
+            </div>
+            <div class="shop-item" onclick="buyUpgrade('COOLDOWN')">
+                <div class="item-icon">⏳</div>
+                <h3>Flux Capacitor</h3>
+                <p>-10% Ability Cooldown</p>
+                <button class="buy-btn" id="btn-cooldown">1500</button>
+            </div>
+        </div>
+
+        <h2 class="glow-text" style="font-size: 1.5rem; margin-top: 20px;">CHAOS ARTIFACTS</h2>
+        <div class="shop-grid">
+            <div class="shop-item" onclick="buyArtifact('GRAVITY_CORE')">
+                <div class="item-icon">🌌</div>
+                <h3>Gravity Core</h3>
+                <p>Jump to Invert Gravity</p>
+                <button class="buy-btn" id="btn-art-GRAVITY_CORE">500</button>
+            </div>
+            <div class="shop-item" onclick="buyArtifact('CHRONO_CRYSTAL')">
+                <div class="item-icon">⏳</div>
+                <h3>Chrono Crystal</h3>
+                <p>Time Moves When You Move</p>
+                <button class="buy-btn" id="btn-art-CHRONO_CRYSTAL">800</button>
+            </div>
+            <div class="shop-item" onclick="buyArtifact('PLASMA_SHIELD')">
+                <div class="item-icon">🛡️</div>
+                <h3>Plasma Shield</h3>
+                <p>Orbiting Defense System</p>
+                <button class="buy-btn" id="btn-art-PLASMA_SHIELD">1500</button>
+            </div>
+        </div>
+
+        <button id="shop-close-btn" class="main-btn">RETURN TO VOID</button>
+    </div>
+
+    <div id="volume-btn" class="glass-panel" style="position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 100;">
+        🔊
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script src="audio.js?v=1"></script>
+    <script src="game.js?v=12"></script>
+</body>
+</html>
